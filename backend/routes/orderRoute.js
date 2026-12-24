@@ -140,5 +140,5 @@ orderRoutes.get('/growth-stats', verifyToken, requireAdmin, async (req, res) => 
     res.status(500).json({ message: "Server Error" });
   }
 });
-module.exports=orderRoutesconst verifyToken = require('../middleware/auth.middleware');
+module.exports = orderRoutes;
 
