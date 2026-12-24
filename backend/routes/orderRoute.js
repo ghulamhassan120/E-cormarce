@@ -1,3 +1,5 @@
+const verifyToken = require('../middleware/auth.middleware');
+const requireAdmin = verifyToken.requireAdmin;
 const { getAllOrdersController, updateOrderStatusController } = require('../controller/orderController');
 const Cart = require('../models/Cart');
 const Order = require('../models/Order');
@@ -41,11 +43,11 @@ console.log("Calculated Total Amount:", totalAmount); // 👈 Console log lagaka
   }
 });
 
-orderRoutes.get('/admin/all', getAllOrdersController);
-orderRoutes.put('/admin/status/:orderId', updateOrderStatusController);
+orderRoutes.get('/admin/all', verifyToken, requireAdmin, getAllOrdersController);
+orderRoutes.put('/admin/status/:orderId', verifyToken, requireAdmin, updateOrderStatusController);
 
 
-orderRoutes.get('/dashboard-stats', async (req, res) => {
+orderRoutes.get('/dashboard-stats', verifyToken, requireAdmin, async (req, res) => {
   try {
     const orders = await Order.find();
 
@@ -68,7 +70,7 @@ orderRoutes.get('/dashboard-stats', async (req, res) => {
   }
 });
 
-orderRoutes.get('/order-stats', async (req, res) => {
+orderRoutes.get('/order-stats', verifyToken, requireAdmin, async (req, res) => {
   try {
     const totalOrders = await Order.countDocuments();
 
@@ -98,7 +100,7 @@ orderRoutes.get('/order-stats', async (req, res) => {
   }
 });
 
-orderRoutes.get('/growth-stats', async (req, res) => {
+orderRoutes.get('/growth-stats', verifyToken, requireAdmin, async (req, res) => {
   try {
     // 1. Saare orders ka total sum (Total Growth) nikalna
     const orders = await Order.find();
@@ -138,4 +140,5 @@ orderRoutes.get('/growth-stats', async (req, res) => {
     res.status(500).json({ message: "Server Error" });
   }
 });
-module.exports=orderRoutes
+module.exports=orderRoutesconst verifyToken = require('../middleware/auth.middleware');
+
